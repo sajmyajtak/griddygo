@@ -16,6 +16,7 @@ import {
   latToY,
   lngToX,
 } from '../../src/core';
+import type { Crate } from '../../src/core';
 
 const db = new Client({
   host: process.env.GG_TEST_DB_HOST,
@@ -127,7 +128,7 @@ describe('shared math (SQL == TypeScript)', () => {
          cross join lateral gg.crate_at(gx, gy, $3) k order by gx, gy`,
       [c.x, c.y, w],
     );
-    const ts = [];
+    const ts: Crate[] = [];
     for (let x = c.x; x <= c.x + 30; x++)
       for (let y = c.y; y <= c.y + 30; y++) {
         const k = crateAt(DEFAULT_BALANCE, x, y, w);

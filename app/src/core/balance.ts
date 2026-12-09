@@ -1,11 +1,11 @@
 /**
  * Herní balanc – všechna čísla na jednom místě.
  *
- * DŮLEŽITÉ: Server (supabase/migrations/*_gg_config.sql → funkce gg_config())
+ * DŮLEŽITÉ: Server (supabase/migrations/*_griddygo_init.sql → funkce gg_config())
  * má stejné hodnoty a je zdrojem pravdy. Klient si při přihlášení stáhne
  * konfiguraci ze serveru; tyto hodnoty se použijí v offline/demo režimu
  * a jako výchozí. Když měníš čísla, změň je na obou místech
- * (test `balance.sync.test.ts` hlídá, že se shodují).
+ * (test „config matches DEFAULT_BALANCE“ v `tests/server/supabase.test.ts` hlídá, že se shodují).
  */
 export interface Balance {
   /** Sekundy potřebné k obsazení šedého (neutrálního) gridu. */

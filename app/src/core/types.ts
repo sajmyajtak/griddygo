@@ -110,7 +110,18 @@ export type ErrorCode =
   | 'network'
   | 'unknown';
 
-export type Result<T = object> = ({ ok: true } & T) | { ok: false; error: ErrorCode };
+export interface Fail {
+  ok: false;
+  error: ErrorCode;
+  /** too_early: kolik sekund je teď potřeba (obránce mohl posílit). */
+  requiredSec?: number;
+  elapsedSec?: number;
+  startedAt?: string;
+  /** shielded: do kdy je grid chráněný. */
+  shieldUntil?: string;
+}
+
+export type Result<T = object> = ({ ok: true } & T) | Fail;
 
 export interface StartCaptureOk {
   cellId: number;

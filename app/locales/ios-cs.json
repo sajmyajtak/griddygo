@@ -1,0 +1,4 @@
+{
+  "CFBundleDisplayName": "GriddyGo",
+  "NSLocationWhenInUseUsageDescription": "GriddyGo používá tvou polohu, aby ukázal grid, ve kterém stojíš, a abys ho mohl obsadit."
+}
