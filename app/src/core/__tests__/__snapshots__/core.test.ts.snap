@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`hash > matches reference vectors 1`] = `
+[
+  3862394167,
+  18118605,
+  2752823081,
+]
+`;
